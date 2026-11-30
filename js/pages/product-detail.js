@@ -108,7 +108,7 @@ if (!product) {
             <div>
 
                 <img
-                    src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=900&q=80"
+                    src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                     alt="${product.name}"
                     class="h-72 w-full rounded-xl object-cover md:h-96"
                 >

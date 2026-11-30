@@ -11,7 +11,7 @@
     <div class="bg-slate-900 text-white text-center text-xs p-2">
       Temukan produk pilihanmu di SlateMarket
     </div>
-    <header class="sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
+    <header class="sticky top-0 z-30 border-b bg-[#D0E1D8] backdrop-blur">
       <div class="mx-auto flex max-w-7xl items-center gap-4 p-4">
         <a href="index.html" class="text-xl font-black text-slate-900"
           >Slate<span class="text-slate-500">Market</span>.</a
@@ -107,61 +107,84 @@
           </li>
         </ol>
       </nav>
-    <section class="relative overflow-hidden rounded-3xl px-6 py-10 text-white sm:px-10 md:py-14">
+    <section class="relative overflow-hidden rounded-3xl px-6 py-6 text-white sm:px-10 md:py-8">
         
         <!-- Wadah Jalur Slideshow (Untuk 3 gambar: w-[300%]) -->
-          <div class="animate-slideshow absolute inset-0 -z-20 flex h-full w-[400%]">
-    
-            <!-- Gambar 1: Wajib pakai w-1/4 shrink-0 -->
+          <!-- Pembungkus luar wajib w-full dan overflow-hidden -->
+        <div class="relative h-[300px] w-full overflow-hidden">
+          
+          <div class="animate-slideshow absolute inset-0 -z-20 flex h-full w-[700%]">
+            <!-- Gambar 1 -->
             <div 
-            class="h-full w-1/4 shrink-0 bg-contain bg-right bg-no-repeat bg-cover bg-center" 
-            style="background-image: url('./assets/mywife.jpg');"
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/elektronik.jpeg');"
             ></div>
             
             <!-- Gambar 2 -->
             <div 
-            class="h-full w-1/4 shrink-0 bg-contain bg-right bg-no-repeat bg-cover bg-center" 
-            style="background-image: url('./assets/TheWife.jpg');"
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/sepatu.jpeg');"
             ></div>
             
             <!-- Gambar 3 -->
             <div 
-            class="h-full w-1/4 shrink-0 bg-contain bg-right bg-no-repeat bg-cover bg-center" 
-            style="background-image: url('./assets/TheWife.jpg');"
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/payung.jpeg');"
+            ></div>
+
+            <!-- Gambar 4 -->
+            <div 
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/lampu.jpeg');"
+            ></div>
+
+            <!-- Gambar 5 -->
+            <div 
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/skincare.jpeg');"
+            ></div>
+            
+            <!-- Gambar 6 -->
+            <div 
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/buku.jpeg');"
             ></div>
 
             <!-- Duplikat Gambar 1 -->
             <div 
-            class="h-full w-1/4 shrink-0 bg-contain bg-right bg-no-repeat bg-cover bg-center" 
-            style="background-image: url('./assets/mywife.jpg');"
+              class="h-full w-[14.2857%] shrink-0 bg-cover bg-center bg-no-repeat" 
+              style="background-image: url('./assets/elektronik.jpeg');"
             ></div>
+          </div>
 
         </div>
-
         <!-- Overlay Gelap agar teks tetap terbaca -->
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-slate-900/90 via-slate-900/55 to-slate-900/30"></div>
 
         <div class="max-w-2xl">
-          <span
-            class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs"
-            >MARKETPLACE PILIHAN</span
-          >
-          <h1 class="mt-5 text-3xl font-black leading-tight sm:text-5xl">
-            Temukan yang kamu cari,
-            <span class="text-slate-300">lebih mudah.</span>
-          </h1>
-          <p
-            class="mt-4 max-w-xl text-sm leading-6 text-slate-300 sm:text-base"
-          >
-            Jelajahi berbagai kategori dan produk dari banyak penjual dalam satu
-            tempat.
-          </p>
-          <a
-            href="#products"
-            class="mt-6 inline-block rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-200"
-            >Mulai belanja →</a
-          >
-        </div>
+  <span
+    class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px]"
+  >
+    MARKETPLACE PILIHAN
+  </span>
+
+  <h1 class="mt-5 text-2xl font-black leading-tight sm:text-4xl">
+    Temukan yang kamu cari,
+    <span class="text-slate-300">lebih mudah.</span>
+  </h1>
+
+  <p class="mt-4 max-w-xl text-xs leading-6 text-slate-300 sm:text-sm">
+    Jelajahi berbagai kategori dan produk dari banyak penjual dalam satu
+    tempat.
+  </p>
+
+  <a
+    href="#products"
+    class="mt-6 inline-block rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-slate-900 hover:bg-slate-200 sm:text-sm"
+  >
+    Mulai belanja →
+  </a>
+</div>
       </section>
       <section class="my-6 grid gap-3 sm:grid-cols-3">
         <div class="rounded-2xl border bg-white p-4">

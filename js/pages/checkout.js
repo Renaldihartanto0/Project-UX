@@ -149,7 +149,7 @@ function renderCheckout() {
         productElement.innerHTML = `
 
             <img
-                src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=200&q=80"
+                src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                 alt="${product.name}"
                 class="h-16 w-16 rounded-lg object-cover"
             >

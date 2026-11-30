@@ -101,7 +101,7 @@ function renderCart() {
 
                 <!-- Product Image -->
                 <img
-                    src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=300&q=80"
+                    src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                     alt="${product.name}"
                     class="h-28 w-full rounded-lg object-cover sm:w-28"
                 >

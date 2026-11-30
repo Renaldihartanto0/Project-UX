@@ -20,47 +20,39 @@ a {
 }
 
 
+.animate-slideshow {
+  animation: slideshow 24s infinite ease-in-out;
+  will-change: transform; /* Mencegah kedipan rendering GPU */
+}
+
 @keyframes slideshow {
-  0%, 30% {
-    transform: translateX(0%); /* Tampil Gambar 1 */
+  /* Gambar 1 (diam 0 - 3.5 detik) */
+  0%, 14.58% {
+    transform: translateX(0%);
   }
-  33.33%, 63.33% {
-    transform: translateX(-33.333%); /* Geser ke Gambar 2 */
+  /* Gambar 2 (diam 4 - 7.5 detik) */
+  16.67%, 31.25% {
+    transform: translateX(-14.2857%);
   }
-  66.66%, 94.66% {
-    transform: translateX(-66.666%); /* Geser ke Gambar 3 */
+  /* Gambar 3 (diam 8 - 11.5 detik) */
+  33.33%, 47.92% {
+    transform: translateX(-28.5714%);
   }
+  /* Gambar 4 (diam 12 - 15.5 detik) */
+  50%, 64.58% {
+    transform: translateX(-42.8571%);
+  }
+  /* Gambar 5 (diam 16 - 19.5 detik) */
+  66.67%, 81.25% {
+    transform: translateX(-57.1429%);
+  }
+  /* Gambar 6 (diam 20 - 23.5 detik) */
+  83.33%, 97.92% {
+    transform: translateX(-71.4286%);
+  }
+  /* Geser ke Duplikat Gambar 1 (selesai di detik ke-24, lalu otomatis reset ke 0% tanpa terlihat) */
   100% {
-    transform: translateX(0%); /* Kembali ke Gambar 1 */
+    transform: translateX(-85.7143%);
   }
 }
 
-.animate-slideshow {
-  animation: slideshow 15s ease-in-out infinite;
-}
-@keyframes slideshow {
-  /* Gambar 1 tampil selama ~4.5 detik */
-  0%, 30% {
-    transform: translateX(0%);
-  }
-  /* Geser ke Gambar 2, tampil selama ~4.5 detik */
-  33.33%, 63.33% {
-    transform: translateX(-25%);
-  }
-  /* Geser ke Gambar 3, tampil selama ~4.5 detik */
-  66.66%, 96.66% {
-    transform: translateX(-50%);
-  }
-  /* Geser ke Duplikat Gambar 1 di detik ke-15 */
-  99.99% {
-    transform: translateX(-75%);
-  }
-  /* Lompat instan kembali ke Gambar 1 asli (0%) tanpa jeda */
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-slideshow {
-  animation: slideshow 15s ease-in-out infinite;
-}

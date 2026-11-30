@@ -106,7 +106,7 @@ function renderOrders() {
                         <div class="flex items-center gap-4 border-b py-4 last:border-b-0">
 
                             <img
-                                src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=200&q=80"
+                                src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                                 alt="${product.name}"
                                 class="h-16 w-16 rounded-xl bg-slate-100 object-cover"
                                 onerror="this.src='https://placehold.co/200x200/f1f5f9/334155?text=Product'"

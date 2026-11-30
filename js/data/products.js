@@ -21,12 +21,12 @@ const PRODUCTS = [
   },
   {
     id: 3,
-    name: "Botol Minum Stainless",
+    name: "Payung Kuning",
     category: "Lifestyle",
-    price: 89000,
+    price: 70000,
     rating: 4.9,
     sold: 231,
-    img: "photo-1602143407151-7111542de6e8",
+    img: "https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA5L2thdGV2NjQ0N195ZWxsb3dfdW1icmVsbGFfaXNvbGF0ZWRfb25fd2hpdGVfYmFja2dyb3VuZF85ZWE0NjYxOC0xOWRjLTQyNTctOWU0Zi0yYzA3ODFjNmIwZmVfMS5qcGc.jpg",
     seller: "Daily Goods",
   },
   {

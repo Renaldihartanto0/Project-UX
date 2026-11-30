@@ -129,7 +129,7 @@ function render() {
                             class="product-img w-full bg-slate-100"
                             loading="lazy"
                             alt="${product.name}"
-                            src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=600&q=80"
+                            src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                             onerror="this.src='https://placehold.co/500x500/f1f5f9/334155?text=Product'"
                         >
 

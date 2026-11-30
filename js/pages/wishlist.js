@@ -90,7 +90,7 @@ function renderWishlist() {
                 <a href="product-detail.html?id=${product.id}">
 
                     <img
-                        src="https://images.unsplash.com/${product.img}?auto=format&fit=crop&w=600&q=80"
+                        src="${product.img.startsWith("http") ? product.img : "https://images.unsplash.com/" + product.img + "?auto=format&fit=crop&w=600&q=80"}"
                         alt="${product.name}"
                         class="product-img w-full bg-slate-100"
                         loading="lazy"
