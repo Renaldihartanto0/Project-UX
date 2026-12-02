@@ -1,38 +1,23 @@
+
 // ======================================
 // SLATEMARKET - ORDER HISTORY
 // ======================================
 
-
-// ======================================
 // ELEMENTS
-// ======================================
-
 const orderList = document.querySelector("#order-list");
-
 const emptyState = document.querySelector("#empty-state");
 
-
-// ======================================
 // FORMAT RUPIAH
-// ======================================
-
 function money(n) {
-
     return new Intl.NumberFormat("id-ID", {
         style: "currency",
         currency: "IDR",
         maximumFractionDigits: 0,
     }).format(n);
-
 }
 
-
-// ======================================
 // FORMAT TANGGAL
-// ======================================
-
 function formatDate(date) {
-
     return new Date(date).toLocaleDateString("id-ID", {
         day: "numeric",
         month: "long",
@@ -40,55 +25,34 @@ function formatDate(date) {
         hour: "2-digit",
         minute: "2-digit",
     });
-
 }
 
-
-// ======================================
 // GET ORDERS
-// ======================================
-
 function getOrders() {
-
     return JSON.parse(
         localStorage.getItem("slatemarket-orders") || "[]"
     );
-
 }
 
-
-// ======================================
 // RENDER ORDERS
-// ======================================
-
 function renderOrders() {
 
     const orders = getOrders();
 
-
-    // Jika belum ada pesanan
     if (orders.length === 0) {
-
         orderList.innerHTML = "";
-
         emptyState.classList.remove("hidden");
-
         return;
-
     }
-
 
     emptyState.classList.add("hidden");
 
-
-    // Render setiap pesanan
     orderList.innerHTML = orders
         .slice()
         .reverse()
         .map((order) => {
 
-
-            // Ambil produk dari data PRODUCTS
+            // PRODUK
             const productsHTML = order.products
                 .map((item) => {
 
@@ -96,11 +60,7 @@ function renderOrders() {
                         (product) => product.id === item.id
                     );
 
-
-                    if (!product) {
-                        return "";
-                    }
-
+                    if (!product) return "";
 
                     return `
                         <div class="flex items-center gap-4 border-b py-4 last:border-b-0">
@@ -113,7 +73,6 @@ function renderOrders() {
                             >
 
                             <div class="flex-1">
-
                                 <h3 class="text-sm font-semibold text-slate-900">
                                     ${product.name}
                                 </h3>
@@ -125,15 +84,21 @@ function renderOrders() {
                                 <p class="mt-1 text-sm font-bold">
                                     ${money(product.price * item.qty)}
                                 </p>
-
                             </div>
 
                         </div>
                     `;
-
                 })
                 .join("");
 
+            // STATUS PESANAN
+            const status = order.paymentStatus === "Berhasil"
+                ? "Berhasil"
+                : order.status;
+
+            const statusClass = status === "Berhasil"
+                ? "bg-green-100 text-green-700"
+                : "bg-yellow-100 text-yellow-700";
 
             return `
                 <article class="overflow-hidden rounded-2xl border bg-white shadow-sm">
@@ -142,7 +107,6 @@ function renderOrders() {
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b bg-slate-50 p-5">
 
                         <div>
-
                             <p class="text-xs text-slate-500">
                                 Nomor Pesanan
                             </p>
@@ -154,28 +118,22 @@ function renderOrders() {
                             <p class="mt-1 text-xs text-slate-500">
                                 ${formatDate(order.orderDate)}
                             </p>
-
                         </div>
 
-
-                        <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-700">
-                            ${order.status}
+                        <span class="rounded-full px-3 py-1 text-xs font-bold ${statusClass}">
+                            ${status}
                         </span>
 
                     </div>
 
-
                     <!-- ORDER PRODUCTS -->
                     <div class="p-5">
-
                         <h3 class="mb-2 text-sm font-bold text-slate-700">
                             Produk Pesanan
                         </h3>
 
                         ${productsHTML}
-
                     </div>
-
 
                     <!-- SHIPPING INFORMATION -->
                     <div class="border-t p-5">
@@ -218,9 +176,7 @@ function renderOrders() {
                             }
 
                         </div>
-
                     </div>
-
 
                     <!-- ORDER SUMMARY -->
                     <div class="border-t bg-slate-50 p-5">
@@ -241,7 +197,6 @@ function renderOrders() {
                                 </span>
                             </div>
 
-
                             <div class="flex justify-between">
                                 <span class="text-slate-500">
                                     Ongkir
@@ -252,9 +207,7 @@ function renderOrders() {
                                 </span>
                             </div>
 
-
                             <div class="flex justify-between border-t pt-3">
-
                                 <span class="font-bold">
                                     Total Pembayaran
                                 </span>
@@ -262,24 +215,16 @@ function renderOrders() {
                                 <span class="text-lg font-extrabold text-slate-900">
                                     ${money(order.total)}
                                 </span>
-
                             </div>
 
                         </div>
-
                     </div>
 
                 </article>
             `;
-
         })
         .join("");
-
 }
 
-
-// ======================================
 // INITIALIZE
-// ======================================
-
 renderOrders();

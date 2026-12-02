@@ -318,11 +318,10 @@ checkoutForm.addEventListener("submit", function(event) {
         total: total,
 
         // STATUS PEMBAYARAN
-        status: "Diproses",
-        paymentStatus: "Berhasil",
-        paidAt: new Date().toISOString(),
-
+        status: "Menunggu Pembayaran",
+        paymentStatus: "Menunggu Pembayaran",
         orderDate: new Date().toISOString()
+
 
     };
 
@@ -363,16 +362,12 @@ checkoutForm.addEventListener("submit", function(event) {
 
 
     // Konfirmasi pesanan
-    alert(
-        "Pesanan berhasil dibuat!\n\n" +
-        "Nomor Pesanan: " + order.orderId + "\n" +
-        "Total: " + formatRupiah(total) + "\n" +
-        "Metode Pembayaran: " + paymentMethod.value
-    );
+
 
 
     // Kembali ke homepage
-    window.location.href = "../index.html";
+    window.location.href =
+    `payment.html?order=${encodeURIComponent(order.orderId)}`;
 
 });
 
