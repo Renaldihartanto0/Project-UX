@@ -300,11 +300,11 @@ checkoutForm.addEventListener("submit", function(event) {
             name: customerName,
 
             phone: customerPhone,
-
+            
             address: customerAddress,
-
+            
             notes: customerNotes
-
+        
         },
 
         paymentMethod: paymentMethod.value,
@@ -312,12 +312,15 @@ checkoutForm.addEventListener("submit", function(event) {
         products: selectedItems,
 
         subtotal: subtotal,
-
+        
         shippingCost: SHIPPING_COST,
-
+        
         total: total,
 
-        status: "Menunggu Pembayaran",
+        // STATUS PEMBAYARAN
+        status: "Diproses",
+        paymentStatus: "Berhasil",
+        paidAt: new Date().toISOString(),
 
         orderDate: new Date().toISOString()
 
